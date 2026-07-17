@@ -61,9 +61,10 @@ tooling/
 | Component library  | shadcn/ui (Radix primitives + CVA variants)    |
 | CSS framework      | Tailwind CSS 4.3.0                             |
 | Mobile styling     | Uniwind 1.8.x (Tailwind for RN)                |
-| Icons              | HugeIcons (React + React Native)               |
+| Icons              | HugeIcons (React + React Native); `lucide-react` in `apps/web` for the SocialMocks editor |
 | Animation (web)    | Motion (Framer Motion) 12.x                    |
 | Animation (mobile) | react-native-reanimated 4.3.1 + worklets 0.8.3 |
+| Image export (web) | `html-to-image` - exports SocialMocks editor mockups as PNG |
 
 ## State & Data
 
@@ -91,7 +92,7 @@ tooling/
 
 | Tool              | Purpose                                          |
 | ----------------- | ------------------------------------------------ |
-| Vitest            | Unit/integration testing (4.1.x)                 |
+| Vitest            | Unit/integration testing (4.1.x); `apps/web` uses its own `vitest.config.ts` (jsdom + `@testing-library/react`) for editor/store tests |
 | ESLint 9          | Linting (flat config)                            |
 | Prettier 3.8      | Code formatting with import sort + tailwind sort |
 | TypeScript strict | Type checking across all packages                |

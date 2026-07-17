@@ -18,21 +18,22 @@ const jakartaSans = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://turbo.app"),
-  title: "Turbo Template - Build Fast with Auth + DB",
+  title: "SocialMocks - Create Realistic Chat Mockups",
   description:
-    "A full-stack starter with Next.js, Expo, Hono, Better Auth, and Drizzle. Replace the UI and ship your product faster.",
+    "Design realistic WhatsApp, iMessage, and Instagram DM mockups in your browser. Customize messages, participants, and device chrome, then export as PNG.",
   openGraph: {
-    title: "Turbo Template - Build Fast with Auth + DB",
+    title: "SocialMocks - Create Realistic Chat Mockups",
     description:
-      "A full-stack starter with Next.js, Expo, Hono, Better Auth, and Drizzle. Replace the UI and ship your product faster.",
+      "Design realistic WhatsApp, iMessage, and Instagram DM mockups in your browser. Customize messages, participants, and device chrome, then export as PNG.",
     url: "https://turbo.app",
-    siteName: "Turbo",
+    siteName: "SocialMocks",
   },
   twitter: {
     card: "summary_large_image",
     site: "@turbo",
     creator: "@turbo",
   },
+  manifest: "/manifest.json",
 };
 
 export const viewport: Viewport = {

@@ -22,7 +22,53 @@ State is split by concern:
 
 - Create stores in dedicated files.
 - Keep stores small and focused on a single concern.
-- Preferred when shared client-side UI state is needed; there are no established `apps/web/` store examples yet.
+- Example: `apps/web/src/store/editor-store.ts` (SocialMocks editor state).
+
+### Persisted stores with SSR-safe hydration
+
+For client state that should survive reloads (e.g. `localStorage`-backed
+editors), use `zustand/middleware`'s `persist` with `skipHydration: true` so
+the store never touches `localStorage` during server rendering:
+
+```ts
+export const useEditorStore = create<FullStore>()(
+  persist(
+    (set, get) => ({
+      /* state + actions */
+    }),
+    {
+      name: "socialmocks-editor",
+      storage: createJSONStorage(() => localStorage),
+      skipHydration: true,
+      partialize: (state) => ({
+        /* only the fields that should be persisted */
+      }),
+    },
+  ),
+);
+```
+
+Pair this with a `useHydration()` hook (see
+`apps/web/src/hooks/use-hydration.ts`) that calls `persist.rehydrate()` and
+listens to `persist.onFinishHydration()` **inside a `useEffect`, never during
+initial render** - reading `useEditorStore.persist` while a "use client"
+component is server-rendered can throw (`persist` is not guaranteed to be
+populated during SSR/Turbopack's server render pass), so:
+
+- Never call `.persist.hasHydrated()` or friends in a `useState` initializer
+  or during the render body — only inside `useEffect`.
+- Gate any UI that reads persisted state behind the hydration flag, rendering
+  a loading state until `useHydration()` returns `true`.
+- Keep transient/non-persisted fields (like undo/redo history stacks) out of
+  `partialize` so they don't bloat `localStorage`.
+
+### Undo/redo without extra dependencies
+
+When a full undo/redo library (e.g. `zundo`) isn't installed, track history
+manually inside the store: keep `_past`/`_future` arrays of state snapshots
+(excluded from `partialize`), push a snapshot before every mutating action,
+and implement `undo`/`redo` actions that pop/push between the stacks. See
+`apps/web/src/store/editor-store.ts` for the full implementation.
 
 ## Form State (react-hook-form)
 

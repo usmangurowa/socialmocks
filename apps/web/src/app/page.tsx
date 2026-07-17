@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 
 const HomePage = () => {
-  redirect("/login");
+  redirect("/editor");
 };
 
 export default HomePage;

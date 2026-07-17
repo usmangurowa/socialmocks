@@ -1,0 +1,17 @@
+{
+  "name": "SocialMocks - Create Realistic Chat Mockups",
+  "short_name": "SocialMocks",
+  "description": "Design realistic WhatsApp, iMessage, and Instagram DM mockups in your browser and export them as PNG images.",
+  "start_url": "/editor",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#111827",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "48x48",
+      "type": "image/x-icon"
+    }
+  ]
+}
